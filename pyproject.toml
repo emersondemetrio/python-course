@@ -1,7 +1,7 @@
 [project]
 name = "python-course"
 version = "0.1.0"
-description = "A beginner-friendly Python course: from the terminal to a full app with a database, HTTP and AI."
+description = "Curso de Python autodidata e bilíngue (pt-br e en-us): do terminal a um app completo com banco de dados, HTTP e IA."
 requires-python = ">=3.12"
 dependencies = []
 

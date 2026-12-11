@@ -20,7 +20,18 @@ import sys
 import tempfile
 
 FENCE = re.compile(r"^```(\w*)\s*$")
-ALLOWED_LABELS = ("output", "error", "result", "it prints", "answer")
+ALLOWED_LABELS = (
+    "output",
+    "error",
+    "result",
+    "it prints",
+    "answer",
+    "saída",
+    "erro",
+    "resultado",
+    "imprime",
+    "resposta",
+)
 
 
 def find_blocks(lines):
