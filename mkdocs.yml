@@ -1,6 +1,6 @@
 site_name: Curso de Python
 site_description: Curso de Python autodidata e bilíngue, do terminal a um app completo com banco de dados, HTTP e IA.
-site_url: https://emersondemetrio.github.io/python-course/
+site_url: https://emerson.run/python-course/
 repo_url: https://github.com/emersondemetrio/python-course
 repo_name: emersondemetrio/python-course
 edit_uri: edit/main/docs/

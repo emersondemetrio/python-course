@@ -2,7 +2,7 @@
 
 **Português (padrão)** · [English](README.en.md)
 
-**Leia no site:** https://emersondemetrio.github.io/python-course/
+**Leia no site:** https://emerson.run/python-course/pt-br/
 
 Um curso gratuito de Python para quem nunca programou e quer aprender **sozinho**, no próprio ritmo.
 

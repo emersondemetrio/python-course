@@ -2,7 +2,7 @@
 
 [Português (default)](README.md) · **English**
 
-**Read it on the website:** https://emersondemetrio.github.io/python-course/en-us/
+**Read it on the website:** https://emerson.run/python-course/en-us/
 
 A free Python course for people who have never programmed and want to learn **on their own**, at their own pace.
 
