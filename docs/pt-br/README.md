@@ -1,6 +1,6 @@
 # Índice do curso
 
-[← Página inicial](../README.md) · [English](../en-us/README.md)
+[← Página inicial](../index.md) · [English](../en-us/README.md)
 
 Siga na ordem. Cada módulo começa com uma visão geral, e cada aula termina com um link para a próxima.
 

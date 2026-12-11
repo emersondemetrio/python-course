@@ -2,6 +2,8 @@
 
 [Português (default)](README.md) · **English**
 
+**Read it on the website:** https://emersondemetrio.github.io/python-course/en-us/
+
 A free Python course for people who have never programmed and want to learn **on their own**, at their own pace.
 
 You start by getting to know your computer (files, folders, the terminal) and finish by building **Atanor**: a real program to run a ceramics studio, with a database, a web interface and suggestions made by artificial intelligence. The name comes from the furnace of the old alchemists, where raw matter was transformed by fire. Learning to program is similar: a craft you learn with your hands, one step at a time.
@@ -14,31 +16,31 @@ You start by getting to know your computer (files, folders, the terminal) and fi
 
 ## How to use it
 
-1. Start at the [course index](en-us/README.md) and go in order. Every page ends with a link to the next one.
+1. Start at the [course index](docs/en-us/README.md) and go in order. Every page ends with a link to the next one.
 2. **Type the examples** instead of copying them. Typing is how your fingers and your head learn.
 3. **Try the exercises before opening the answer.** Answers are hidden: click "Show answer" only after a real attempt.
 4. Don't skip the **Checkpoint** at the end of each lesson. If you can't do what it asks without looking, reread the lesson before moving on.
-5. Stuck? The lesson [When you get stuck](en-us/00-know-your-computer/06-when-you-get-stuck.md) teaches a method to get unstuck on your own.
-6. Between modules, do the [challenges](en-us/challenges/README.md): exercises without ready-made answers, to build confidence.
+5. Stuck? The lesson [When you get stuck](docs/en-us/00-know-your-computer/06-when-you-get-stuck.md) teaches a method to get unstuck on your own.
+6. Between modules, do the [challenges](docs/en-us/challenges/README.md): exercises without ready-made answers, to build confidence.
 
 ## Modules
 
 | Module | What you learn | Approximate time |
 |---|---|---|
-| [00 · Know your computer](en-us/00-know-your-computer/README.md) | Files, folders, the terminal, installing Python and an editor | 3 to 4 hours |
-| [01 · First steps](en-us/01-first-steps/README.md) | Variables, types, text, Python's built-in functions | 4 to 5 hours |
-| [02 · Decisions and loops](en-us/02-decisions-and-loops/README.md) | `if`, lists, `for` and `while` | 4 to 5 hours |
-| [03 · Functions](en-us/03-functions/README.md) | Writing your own functions, scope, reading errors | 4 hours |
-| [04 · Files](en-us/04-files/README.md) | Reading and writing files, a first project | 3 hours |
-| [05 · Git and GitHub](en-us/05-git-and-github/README.md) | Keeping your code's history and publishing it | 3 hours |
-| [06 · Data structures](en-us/06-data-structures/README.md) | Dictionaries, tuples, sets, JSON | 4 hours |
-| [07 · Organizing code](en-us/07-organizing-code/README.md) | Modules, exceptions, uv, ruff, tests | 5 hours |
-| [08 · Objects](en-us/08-objects/README.md) | Classes and inheritance | 3 hours |
-| [09 · Databases](en-us/09-databases/README.md) | SQL and SQLite | 3 hours |
-| [10 · Web](en-us/10-web/README.md) | How the web works, APIs, Flask | 5 hours |
-| [11 · AI](en-us/11-ai/README.md) | What an LLM is, calling one, prompts | 3 hours |
-| [12 · Final project: Atanor](en-us/12-final-project/README.md) | Everything together, in eight milestones | 15 to 20 hours |
-| [Challenges](en-us/challenges/README.md) | Standalone exercises without ready-made answers | anytime |
+| [00 · Know your computer](docs/en-us/00-know-your-computer/README.md) | Files, folders, the terminal, installing Python and an editor | 3 to 4 hours |
+| [01 · First steps](docs/en-us/01-first-steps/README.md) | Variables, types, text, Python's built-in functions | 4 to 5 hours |
+| [02 · Decisions and loops](docs/en-us/02-decisions-and-loops/README.md) | `if`, lists, `for` and `while` | 4 to 5 hours |
+| [03 · Functions](docs/en-us/03-functions/README.md) | Writing your own functions, scope, reading errors | 4 hours |
+| [04 · Files](docs/en-us/04-files/README.md) | Reading and writing files, a first project | 3 hours |
+| [05 · Git and GitHub](docs/en-us/05-git-and-github/README.md) | Keeping your code's history and publishing it | 3 hours |
+| [06 · Data structures](docs/en-us/06-data-structures/README.md) | Dictionaries, tuples, sets, JSON | 4 hours |
+| [07 · Organizing code](docs/en-us/07-organizing-code/README.md) | Modules, exceptions, uv, ruff, tests | 5 hours |
+| [08 · Objects](docs/en-us/08-objects/README.md) | Classes and inheritance | 3 hours |
+| [09 · Databases](docs/en-us/09-databases/README.md) | SQL and SQLite | 3 hours |
+| [10 · Web](docs/en-us/10-web/README.md) | How the web works, APIs, Flask | 5 hours |
+| [11 · AI](docs/en-us/11-ai/README.md) | What an LLM is, calling one, prompts | 3 hours |
+| [12 · Final project: Atanor](docs/en-us/12-final-project/README.md) | Everything together, in eight milestones | 15 to 20 hours |
+| [Challenges](docs/en-us/challenges/README.md) | Standalone exercises without ready-made answers | anytime |
 
 Times are estimates for beginners. Taking longer is normal and fine.
 
@@ -57,6 +59,8 @@ uv run tools/verify.py
 uv run tools/nav.py
 uv run ruff check
 ```
+
+To preview the website on your computer while editing: `uv run --group docs mkdocs serve`.
 
 ## License
 

@@ -4,6 +4,8 @@ The reading order comes from the folder and file names (00-..., 01-..., ...):
 in each numbered folder, its README.md comes first, then its NN-*.md lessons.
 The challenges folder has its own order and is not part of the main path.
 
+It also writes the site menu into mkdocs.yml (between "# nav:start" and "# nav:end").
+
 Run it after adding, removing or renaming a lesson:
     uv run tools/nav.py
 """
@@ -11,7 +13,7 @@ Run it after adding, removing or renaming a lesson:
 import os
 import re
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs")
 LANGUAGES = {
     "pt-br": {
         "previous": "Anterior",
@@ -20,6 +22,7 @@ LANGUAGES = {
         "challenges": "desafios",
         "challenges_title": "Desafios",
         "overview": "Visão geral",
+        "language": "Português",
     },
     "en-us": {
         "previous": "Previous",
@@ -28,6 +31,7 @@ LANGUAGES = {
         "challenges": "challenges",
         "challenges_title": "Challenges",
         "overview": "Overview",
+        "language": "English",
     },
 }
 NAV = re.compile(r"\n*<!-- nav:start -->.*?<!-- nav:end -->\n*", re.S)
@@ -94,10 +98,20 @@ def build_language(language, words):
         for page in pages:
             if page != overview:
                 toc.append(f"- [{title_of(page)}]({link(index, page)})")
+    menu = [(words["index"], index)]
+    for module in modules:
+        folder = os.path.join(base, module)
+        pages = pages_in(folder)
+        overview = os.path.join(folder, "README.md")
+        entries = [
+            (words["overview"] if page == overview else title_of(page), page) for page in pages
+        ]
+        menu.append((title_of(overview), entries))
     chain(main_path, index, words)
     challenges = os.path.join(base, words["challenges"])
     if os.path.isdir(challenges):
         chain(pages_in(challenges), index, words)
+        menu.append((words["challenges_title"], [(title_of(p), p) for p in pages_in(challenges)]))
         readme = os.path.join(challenges, "README.md")
         toc.append(f"\n### [{words['challenges_title']}]({link(index, readme)})\n")
     with open(index, encoding="utf-8") as file:
@@ -105,13 +119,48 @@ def build_language(language, words):
     block = "<!-- toc:start -->\n" + "\n".join(toc).strip("\n") + "\n\n<!-- toc:end -->"
     with open(index, "w", encoding="utf-8") as file:
         file.write(TOC.sub(lambda _: block, text))
-    return len(main_path)
+    return len(main_path), menu
+
+
+def quote(text):
+    return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def menu_yaml(items, depth):
+    lines = []
+    for label, target in items:
+        pad = "  " * depth
+        if isinstance(target, list):
+            lines.append(f"{pad}- {quote(label)}:")
+            lines += menu_yaml(target, depth + 1)
+        else:
+            path = os.path.relpath(target, ROOT).replace(os.sep, "/")
+            lines.append(f"{pad}- {quote(label)}: {path}")
+    return lines
+
+
+def write_site_menu(menus):
+    config = os.path.join(os.path.dirname(ROOT), "mkdocs.yml")
+    lines = ["nav:", "  - index.md"]
+    for language, menu in menus:
+        lines.append(f"  - {quote(language)}:")
+        lines += menu_yaml(menu, 2)
+    block = "# nav:start\n" + "\n".join(lines) + "\n# nav:end"
+    with open(config, encoding="utf-8") as file:
+        text = file.read()
+    text = re.sub(r"# nav:start.*?# nav:end", lambda _: block, text, flags=re.S)
+    with open(config, "w", encoding="utf-8") as file:
+        file.write(text)
 
 
 def main():
+    menus = []
     for language, words in LANGUAGES.items():
         if os.path.isdir(os.path.join(ROOT, language)):
-            print(f"{language}: {build_language(language, words)} pages linked")
+            count, menu = build_language(language, words)
+            menus.append((words["language"], menu))
+            print(f"{language}: {count} pages linked")
+    write_site_menu(menus)
 
 
 if __name__ == "__main__":

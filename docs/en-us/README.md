@@ -1,6 +1,6 @@
 # Course index
 
-[← Home](../README.en.md) · [Português](../pt-br/README.md)
+[← Home](../index.md) · [Português](../pt-br/README.md)
 
 Go in order. Every module starts with an overview, and every lesson ends with a link to the next one.
 
